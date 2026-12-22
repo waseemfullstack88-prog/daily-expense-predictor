@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Daily Expense Predictor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div>
+        <p class="brand-eyebrow">Ledger</p>
+        <h1 class="brand-title">Daily Expense Predictor</h1>
+      </div>
+      <div class="user-chip">
+        <span id="userName"></span>
+        <button class="logout-link" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+
+    <!-- 🚨 Budget Alert Banner (shown only when monthly budget is exceeded) -->
+    <div id="budgetAlert" class="budget-alert" role="alert" aria-live="assertive">
+      <span class="budget-alert-icon">🚨</span>
+      <span id="budgetAlertMsg">You have exceeded your monthly budget!</span>
+      <button class="budget-alert-close" id="budgetAlertClose" aria-label="Dismiss">✕</button>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- 💰 Monthly Budget Panel -->
+        <div class="panel budget-panel" style="margin-bottom:22px;">
+          <h2>💰 Monthly Budget</h2>
+          <form id="budgetForm" class="budget-form">
+            <div class="budget-input-row">
+              <span class="budget-currency">₨</span>
+              <input type="number" id="budgetInput" min="1" step="0.01"
+                     placeholder="Enter monthly budget" class="budget-input">
+              <button type="submit" class="btn btn-rust" id="budgetSaveBtn">Set</button>
+            </div>
+          </form>
+          <!-- Progress bar + status -->
+          <div id="budgetStatus" class="budget-status" style="display:none;">
+            <div class="budget-bar-header">
+              <span id="budgetSpentLabel">Spent: ₨0.00</span>
+              <span id="budgetLimitLabel">Limit: ₨0.00</span>
+            </div>
+            <div class="budget-bar-track">
+              <div id="budgetBarFill" class="budget-bar-fill"></div>
+            </div>
+            <p id="budgetStatusMsg" class="budget-status-msg"></p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:22px;">
+          <h2>Log an expense</h2>
+          <form id="expenseForm" class="inline-form">
+            <div class="field full">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category">
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+                <option>Health</option>
+                <option>Groceries</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="field full">
+              <label for="note">Note (optional)</label>
+              <input type="text" id="note" placeholder="e.g. lunch with team">
+            </div>
+            <div class="full">
+              <button type="submit" class="btn btn-rust" id="addBtn">Add expense</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Recent expenses <span style="font-weight:400;font-size:12px;">(last 90 days)</span></h2>
+          <div id="register" class="register">
+            <p class="empty-note">No expenses logged yet.</p>
+          </div>
+          <div class="total-line">
+            <span>Total</span>
+            <span id="totalAmount">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="panel" style="margin-bottom:22px;">
+          <h2>Tomorrow's forecast</h2>
+          <div class="predict-summary" id="predictionArea">
+            <p class="empty-note">Log at least 3 expenses on different days, then tap Refresh to generate a forecast.</p>
+          </div>
+          <button class="btn" id="predictBtn">Refresh prediction</button>
+        </div>
+
+        <!-- 💡 Saving Suggestions Panel (revealed after a prediction) -->
+        <div class="panel" id="suggestionsPanel">
+          <h2 class="suggestions-heading">💡 Personalized Saving Suggestions</h2>
+          <div id="suggestionsList"></div>
+        </div>
+
+        <!-- 🤖 AI Advice Panel (powered by the Python prediction model) -->
+        <div class="panel ai-panel" id="aiPanel">
+          <h2>🤖 AI Advice</h2>
+          <p class="ai-sub">Get personalized savings advice based on your actual spending.</p>
+          <button class="btn" id="aiAdviceBtn">Get AI advice</button>
+          <div id="aiAdviceArea"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Top categories</h2>
+          <div id="categoryBars" class="category-bars">
+            <p class="empty-note">Nothing to show yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
